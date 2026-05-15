@@ -1,0 +1,952 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+
+<meta charset="UTF-8">
+
+<meta name="viewport"
+content="width=device-width,
+initial-scale=1.0,
+viewport-fit=cover">
+
+<title>Observatório Cósmico de Galileu</title>
+
+<style>
+
+/* ========================= */
+/* RESET */
+/* ========================= */
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+}
+
+/* ========================= */
+/* BODY */
+/* ========================= */
+
+body{
+
+overflow:hidden;
+
+background:
+radial-gradient(
+circle at center,
+#020617 0%,
+#000 100%
+);
+
+font-family:
+Arial,
+Helvetica,
+sans-serif;
+
+color:white;
+
+}
+
+/* ========================= */
+/* CANVAS */
+/* ========================= */
+
+canvas{
+display:block;
+}
+
+/* ========================= */
+/* HUD */
+/* ========================= */
+
+#hud{
+
+position:absolute;
+
+top:20px;
+
+left:20px;
+
+width:380px;
+
+z-index:20;
+
+background:
+rgba(0,0,0,0.45);
+
+border:
+1px solid rgba(255,255,255,0.08);
+
+backdrop-filter:
+blur(18px);
+
+-webkit-backdrop-filter:
+blur(18px);
+
+padding:25px;
+
+border-radius:28px;
+
+box-shadow:
+0 0 60px rgba(56,189,248,0.15);
+
+}
+
+/* ========================= */
+/* TITULO */
+/* ========================= */
+
+h1{
+
+font-size:46px;
+
+line-height:0.95;
+
+margin-bottom:10px;
+
+background:
+linear-gradient(
+90deg,
+#38bdf8,
+#ffffff
+);
+
+-webkit-background-clip:text;
+
+-webkit-text-fill-color:transparent;
+
+}
+
+h2{
+
+font-size:16px;
+
+font-weight:normal;
+
+color:#cbd5e1;
+
+line-height:1.5;
+
+margin-bottom:22px;
+
+}
+
+/* ========================= */
+/* BOTÕES */
+/* ========================= */
+
+button{
+
+width:100%;
+
+padding:16px;
+
+margin-top:12px;
+
+border:none;
+
+border-radius:18px;
+
+cursor:pointer;
+
+font-size:15px;
+
+font-weight:bold;
+
+color:white;
+
+background:
+linear-gradient(
+135deg,
+rgba(56,189,248,0.9),
+rgba(14,165,233,0.7)
+);
+
+box-shadow:
+0 10px 25px rgba(14,165,233,0.25);
+
+transition:0.35s;
+
+}
+
+button:hover{
+
+transform:
+translateY(-3px)
+scale(1.02);
+
+box-shadow:
+0 20px 40px rgba(14,165,233,0.35);
+
+}
+
+/* ========================= */
+/* TEXTO */
+/* ========================= */
+
+#texto{
+
+margin-top:22px;
+
+line-height:1.7;
+
+font-size:15px;
+
+color:#e2e8f0;
+
+}
+
+/* ========================= */
+/* TELESCÓPIO */
+/* ========================= */
+
+#scope{
+
+position:absolute;
+
+width:240px;
+
+height:240px;
+
+border-radius:50%;
+
+border:
+7px solid rgba(255,255,255,0.95);
+
+pointer-events:none;
+
+display:none;
+
+transform:translate(-50%,-50%);
+
+z-index:10;
+
+box-shadow:
+0 0 0 9999px rgba(0,0,0,0.94),
+0 0 60px rgba(255,255,255,0.3);
+
+}
+
+/* ========================= */
+/* TITULO SUPERIOR */
+/* ========================= */
+
+#marca{
+
+position:absolute;
+
+top:25px;
+
+right:30px;
+
+z-index:30;
+
+font-size:14px;
+
+letter-spacing:4px;
+
+color:#94a3b8;
+
+opacity:0.8;
+
+}
+
+/* ========================= */
+/* MOBILE */
+/* ========================= */
+
+@media(max-width:768px){
+
+#hud{
+
+width:92%;
+
+left:50%;
+
+top:10px;
+
+transform:translateX(-50%);
+
+padding:18px;
+
+border-radius:22px;
+
+}
+
+h1{
+
+font-size:34px;
+
+text-align:center;
+
+}
+
+h2{
+
+text-align:center;
+
+font-size:14px;
+
+}
+
+button{
+
+padding:15px;
+
+font-size:14px;
+
+}
+
+#texto{
+
+font-size:14px;
+
+text-align:center;
+
+}
+
+#scope{
+
+width:160px;
+
+height:160px;
+
+}
+
+#marca{
+
+top:auto;
+
+bottom:10px;
+
+left:50%;
+
+transform:translateX(-50%);
+
+font-size:11px;
+
+}
+
+}
+
+</style>
+</head>
+
+<body>
+
+<div id="marca">
+GALILEO OBSERVATORY
+</div>
+
+<div id="hud">
+
+<h1>
+Planetário<br>
+Virtual
+</h1>
+
+<h2>
+Veja exatamente o que Galileu observou
+ao revolucionar a astronomia.
+</h2>
+
+<button onclick="sceneJupiter()">
+🪐 Luas de Júpiter
+</button>
+
+<button onclick="sceneVenus()">
+🌘 Fases de Vênus
+</button>
+
+<button onclick="sceneSun()">
+☀️ Manchas Solares
+</button>
+
+<button onclick="toggleScope()">
+🔭 Telescópio Virtual
+</button>
+
+<button onclick="narrar()">
+🎙️ Narrar IA
+</button>
+
+<div id="texto">
+Galileu descobriu que nem tudo girava ao redor da Terra ao observar as luas de Júpiter.
+</div>
+
+</div>
+
+<div id="scope"></div>
+
+<canvas id="canvas"></canvas>
+
+<script>
+
+/* ========================= */
+/* CANVAS */
+/* ========================= */
+
+const canvas =
+document.getElementById(
+"canvas"
+);
+
+const ctx =
+canvas.getContext(
+"2d"
+);
+
+function resize(){
+
+canvas.width =
+window.innerWidth;
+
+canvas.height =
+window.innerHeight;
+
+}
+
+resize();
+
+/* ========================= */
+/* VARIÁVEIS */
+/* ========================= */
+
+let mode =
+"jupiter";
+
+let telescope =
+false;
+
+let pulse = 0;
+
+let angle = 0;
+
+/* ========================= */
+/* ESTRELAS */
+/* ========================= */
+
+const stars = [];
+
+for(let i=0;i<1800;i++){
+
+stars.push({
+
+x:
+Math.random()
+*
+window.innerWidth,
+
+y:
+Math.random()
+*
+window.innerHeight,
+
+r:
+Math.random()*2,
+
+a:
+Math.random()
+
+});
+
+}
+
+/* ========================= */
+/* BACKGROUND */
+/* ========================= */
+
+function background(){
+
+ctx.fillStyle =
+"#000";
+
+ctx.fillRect(
+0,
+0,
+canvas.width,
+canvas.height
+);
+
+stars.forEach(s=>{
+
+ctx.beginPath();
+
+ctx.arc(
+s.x,
+s.y,
+s.r,
+0,
+Math.PI*2
+);
+
+ctx.fillStyle =
+`rgba(255,255,255,${s.a})`;
+
+ctx.fill();
+
+s.a +=
+(Math.random()-0.5)
+*
+0.03;
+
+if(s.a < 0.1)
+s.a = 0.1;
+
+if(s.a > 1)
+s.a = 1;
+
+});
+
+}
+
+/* ========================= */
+/* CENTRO */
+/* ========================= */
+
+function centerY(){
+
+if(window.innerWidth <= 768){
+
+return canvas.height/2 + 120;
+
+}else{
+
+return canvas.height/2;
+
+}
+
+}
+
+/* ========================= */
+/* JÚPITER */
+/* ========================= */
+
+function drawJupiter(){
+
+const x =
+canvas.width/2;
+
+const y =
+centerY();
+
+const glow =
+30 + Math.sin(pulse)*10;
+
+ctx.beginPath();
+
+ctx.arc(
+x,
+y,
+90,
+0,
+Math.PI*2
+);
+
+const g =
+ctx.createRadialGradient(
+x-30,
+y-30,
+20,
+x,
+y,
+100
+);
+
+g.addColorStop(
+0,
+"#fcd34d"
+);
+
+g.addColorStop(
+1,
+"#92400e"
+);
+
+ctx.fillStyle = g;
+
+ctx.shadowBlur =
+glow;
+
+ctx.shadowColor =
+"#f59e0b";
+
+ctx.fill();
+
+ctx.shadowBlur = 0;
+
+for(let i=0;i<4;i++){
+
+const moonX =
+x +
+Math.cos(
+angle + i*1.5
+)
+*
+180;
+
+const moonY =
+y +
+Math.sin(
+angle + i*1.5
+)
+*
+35;
+
+ctx.beginPath();
+
+ctx.arc(
+moonX,
+moonY,
+8,
+0,
+Math.PI*2
+);
+
+ctx.fillStyle =
+"#fff";
+
+ctx.fill();
+
+}
+
+}
+
+/* ========================= */
+/* VENUS */
+/* ========================= */
+
+function drawVenus(){
+
+const x =
+canvas.width/2;
+
+const y =
+centerY();
+
+ctx.beginPath();
+
+ctx.arc(
+x,
+y,
+110,
+0,
+Math.PI*2
+);
+
+ctx.fillStyle =
+"#fde68a";
+
+ctx.shadowBlur =
+50;
+
+ctx.shadowColor =
+"#fde68a";
+
+ctx.fill();
+
+ctx.shadowBlur = 0;
+
+ctx.beginPath();
+
+ctx.arc(
+x+45,
+y,
+110,
+0,
+Math.PI*2
+);
+
+ctx.fillStyle =
+"#000";
+
+ctx.fill();
+
+}
+
+/* ========================= */
+/* SOL */
+/* ========================= */
+
+function drawSun(){
+
+const x =
+canvas.width/2;
+
+const y =
+centerY();
+
+ctx.beginPath();
+
+ctx.arc(
+x,
+y,
+130,
+0,
+Math.PI*2
+);
+
+const g =
+ctx.createRadialGradient(
+x,
+y,
+20,
+x,
+y,
+130
+);
+
+g.addColorStop(
+0,
+"#fde047"
+);
+
+g.addColorStop(
+1,
+"#f59e0b"
+);
+
+ctx.fillStyle = g;
+
+ctx.shadowBlur =
+70;
+
+ctx.shadowColor =
+"#facc15";
+
+ctx.fill();
+
+ctx.shadowBlur = 0;
+
+for(let i=0;i<12;i++){
+
+ctx.beginPath();
+
+ctx.arc(
+x - 80 + Math.random()*160,
+y - 80 + Math.random()*160,
+6 + Math.random()*10,
+0,
+Math.PI*2
+);
+
+ctx.fillStyle =
+"#78350f";
+
+ctx.fill();
+
+}
+
+}
+
+/* ========================= */
+/* PARTICULAS */
+/* ========================= */
+
+function particles(){
+
+for(let i=0;i<20;i++){
+
+ctx.beginPath();
+
+ctx.arc(
+Math.random()*canvas.width,
+Math.random()*canvas.height,
+Math.random()*2,
+0,
+Math.PI*2
+);
+
+ctx.fillStyle =
+"rgba(255,255,255,0.03)";
+
+ctx.fill();
+
+}
+
+}
+
+/* ========================= */
+/* LOOP */
+/* ========================= */
+
+function animate(){
+
+requestAnimationFrame(
+animate
+);
+
+background();
+
+particles();
+
+pulse += 0.05;
+
+angle += 0.01;
+
+if(mode === "jupiter"){
+
+drawJupiter();
+
+}
+
+if(mode === "venus"){
+
+drawVenus();
+
+}
+
+if(mode === "sun"){
+
+drawSun();
+
+}
+
+}
+
+animate();
+
+/* ========================= */
+/* CENAS */
+/* ========================= */
+
+function sceneJupiter(){
+
+mode = "jupiter";
+
+document.getElementById(
+"texto"
+).innerHTML =
+"Galileu observou quatro luas orbitando Júpiter e percebeu que nem tudo girava ao redor da Terra.";
+
+}
+
+function sceneVenus(){
+
+mode = "venus";
+
+document.getElementById(
+"texto"
+).innerHTML =
+"As fases de Vênus ajudaram a comprovar o modelo heliocêntrico.";
+
+}
+
+function sceneSun(){
+
+mode = "sun";
+
+document.getElementById(
+"texto"
+).innerHTML =
+"Galileu observou manchas solares e descobriu que o Sol não era perfeito.";
+
+}
+
+/* ========================= */
+/* TELESCÓPIO */
+/* ========================= */
+
+function toggleScope(){
+
+telescope = !telescope;
+
+const scope =
+document.getElementById(
+"scope"
+);
+
+if(telescope){
+
+scope.style.display =
+"block";
+
+}else{
+
+scope.style.display =
+"none";
+
+}
+
+}
+
+window.addEventListener(
+"mousemove",
+e=>{
+
+const scope =
+document.getElementById(
+"scope"
+);
+
+scope.style.left =
+e.clientX + "px";
+
+scope.style.top =
+e.clientY + "px";
+
+}
+);
+
+window.addEventListener(
+"touchmove",
+e=>{
+
+const scope =
+document.getElementById(
+"scope"
+);
+
+scope.style.left =
+e.touches[0].clientX + "px";
+
+scope.style.top =
+e.touches[0].clientY + "px";
+
+}
+);
+
+/* ========================= */
+/* IA */
+/* ========================= */
+
+function narrar(){
+
+const texto =
+document.getElementById(
+"texto"
+).innerText;
+
+const speech =
+new SpeechSynthesisUtterance(
+texto
+);
+
+speech.lang =
+"pt-BR";
+
+speech.rate =
+1;
+
+speech.pitch =
+1;
+
+speechSynthesis.speak(
+speech
+);
+
+}
+
+/* ========================= */
+/* RESIZE */
+/* ========================= */
+
+window.addEventListener(
+"resize",
+resize
+);
+
+</script>
+
+</body>
+</html>
