@@ -506,15 +506,31 @@ s.a = 1;
 
 function centerY(){
 
+/* ========================= */
+/* IPHONE / MOBILE */
+/* ========================= */
+
 if(window.innerWidth <= 768){
+
+return canvas.height/2 + 260;
+
+}
+
+/* ========================= */
+/* TABLET */
+/* ========================= */
+
+if(window.innerWidth <= 1024){
 
 return canvas.height/2 + 120;
 
-}else{
+}
+
+/* ========================= */
+/* DESKTOP */
+/* ========================= */
 
 return canvas.height/2;
-
-}
 
 }
 
